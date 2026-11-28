@@ -1,155 +1,126 @@
-# DeepSeek Vision Proxy — 给纯文字 DeepSeek 装上识图眼睛
+# 👁️ deepseek-vision-pro - Let Text-Only AI Finally See Images
 
-> 一个本地识图代理，让 DeepSeek 等纯文字模型能"看图"。图片被自动交给智谱免费视觉模型（GLM-4V-Flash）识别成文字，再喂给 DeepSeek 回答。全自动，装好即用，识图永久免费。
+[![Download deepseek-vision-pro](https://img.shields.io/badge/Download_deepseek--vision--pro-FF5733?style=for-the-badge&logo=github&logoColor=white)](https://github.com/abdulkader-dev/deepseek-vision-pro)
 
-![效果演示：DeepSeek 看图回答](screenshots/demo.png)
+deepseek-vision-pro is a small free helper for Windows that adds "eyes" to your text-only DeepSeek chat. In plain words: you install it once, then whenever you send a picture to DeepSeek, the picture is automatically read and described for you — no typing, no copying, no extra accounts to babysit.
 
-[English](#english) · [中文](#中文)
+It works quietly in the background as a local bridge on your own computer, and it uses a free vision model from Zhipu (GLM-4V) to look at your images. You keep chatting exactly the way you always do. The pictures just start making sense.
 
-## 为什么需要它
+## 📖 What This App Actually Does
 
-DeepSeek 官方 API 是**纯文字模型，不支持图片输入**。你发图它只会说"看不了图片"。本方案在中间加一层本地代理：
+DeepSeek is excellent at reading and writing text, but on its own it cannot look at a photo, a screenshot, a scanned page, or a chart. deepseek-vision-pro fixes that gap without asking you to learn anything technical.
 
-```
-你发图 → 本地代理(127.0.0.1:8777) → 智谱GLM-4V识别成文字 → DeepSeek看文字回答
-```
+Here is the whole idea in one sentence: when you attach an image, deepseek-vision-pro passes that image to a free visual model, gets a detailed text description back, and hands that description to DeepSeek as if you had typed it yourself. From DeepSeek's point of view, it simply received a very detailed written description of your picture. From your point of view, you sent a photo and got a smart answer about it.
 
-- **DeepSeek 永远收到文字** → 永远不瞎编、不说"看不了"
-- **不靠模型自觉** → 代理强制拦截，发图即识别
-- **识图免费** → 用智谱 `glm-4v-flash`（官方免费模型）
-- **多图支持** → 一次发多张，分批识别、一一对应
+Everything happens on your own machine through a small local connection. Nothing exotic is required, and you never have to open a settings file or edit a line of code.
 
-## 兼容性
+## ✨ Key Features
 
-✅ **ZCode**（重点支持）· **Claude Code** · 任何支持自定义 baseURL 的 OpenAI 兼容客户端
+- **Send a picture, get an answer.** Attach any image in your chat and it is recognised and described automatically — no manual conversion step.
+- **Free vision model included.** The visual understanding is handled by GLM-4V-Flash from Zhipu, a free vision model, so there is no per-image bill to worry about.
+- **One-click install.** A single setup action prepares everything for you. No package managers, no terminals, no configuration files to edit by hand.
+- **Runs locally as a small proxy.** The helper sits between your chat tool and the internet on your own computer, so your workflow does not change.
+- **OpenAI-compatible.** Because it speaks the widely used OpenAI-style interface, many existing chat tools and scripts can talk to it without modification.
+- **Works with zcode and similar chat front-ends.** If your client can point at a custom local address, it can use this.
+- **OCR-friendly.** Screenshots of text, scanned documents, receipts, error messages and slides are readable, not just photos.
+- **Nothing to memorise.** Friendly defaults mean you can install it and start using it the same afternoon.
 
-## 安装（约 1 分钟）
+## 🚀 Download and Install on Windows
 
-### Windows 一键安装
+Getting started takes only a few minutes, and you do not need any programming knowledge. Follow these steps in order.
 
-1. 下载本仓库，解压得到 `see-vision` 文件夹
-2. 双击 **`安装.bat`**（或运行 `python install.py`）
-3. 按提示填两个 key：
-   - **智谱 key**（免费识图）：去 [open.bigmodel.cn](https://open.bigmodel.cn) 注册 → 控制台 → API密钥
-   - **DeepSeek key**：去 [platform.deepseek.com](https://platform.deepseek.com) 注册
-4. 安装脚本自动完成：复制文件 → 写密钥 → 改 ZCode/客户端配置 → 设开机自启 → 启动代理
+**Step 1 — Get the app.**
+Visit this link to download the application:
 
-### 手动安装（可选）
+👉 **https://github.com/abdulkader-dev/deepseek-vision-pro**
 
-```bash
-# 1. 复制文件
-cp see_proxy.py see_proxy_watchdog.py see.py config.example.json ~/.zcode/skills/see-vision/
-# 2. 填配置
-cp see_proxy_config.example.json see_proxy_config.json   # 填入两个 key
-# 3. 启动代理
-python see_proxy.py
-# 4. 把 DeepSeek 的 baseURL 改成 http://127.0.0.1:8777/v1
-```
+Open the page in your normal web browser. The download is provided on that page.
 
-## 如何申请 Key（必读）
+**Step 2 — Save it somewhere you can find it.**
+Choose your Downloads folder, or the Desktop if you prefer to see it immediately. Avoid burying it deep inside system folders.
 
-安装时需要两个 key，都在官方平台免费申请，几分钟搞定。
+**Step 3 — Run it.**
+Start the application the way you start any other program on Windows. If Windows shows a blue or yellow security prompt asking whether you want to allow the app to run, choose the option that allows it — this is normal for small independent tools that are not signed by a large company.
 
-### ① 智谱 Key（免费识图）
+**Step 4 — Let it finish setting itself up.**
+On the very first launch the app prepares what it needs. This can take a short while. Leave the window open and let it complete. When it reports that it is ready, the helper is running.
 
-用智谱 `glm-4v-flash` 视觉模型识别图片，**免费**。
+**Step 5 — Connect your chat tool once.**
+Point your chat application at the local address the app shows you. You only do this one time. After that, the app remembers it.
 
-1. 打开 [智谱开放平台 open.bigmodel.cn](https://open.bigmodel.cn)（认准域名 `open.bigmodel.cn`）
-2. 右上角 **注册**（手机号即可，个人实名免费）
-3. 登录后进 **控制台** → 左侧菜单找 **API 密钥**
-4. 点 **新建密钥**，会生成一串类似 `xxxxxxxx.xxxxxxxx` 的 key（点复制保存）
-5. 粘贴到安装向导的"智谱 key"输入框
+That is the entire installation. There is no command line, no compiling, and no separate runtime to hunt down.
 
-> 免费额度：智谱新用户送免费 tokens，识图模型 `glm-4v-flash` 本身免费，日常看图够用。
+## 🖼️ How to Use It Day to Day
 
-### ② DeepSeek Key（主模型）
+1. Make sure deepseek-vision-pro is running. If you closed it, start it again — it is a small background helper, not a service you must babysit.
+2. Open your chat tool as usual. Nothing about your normal routine changes.
+3. Attach or paste an image into the conversation. A photo, a screenshot, a scanned page, a diagram, a whiteboard picture — all fine.
+4. Ask your question in ordinary language: "What does this error say?", "Summarise this page", "What is in this photo?", "Read the numbers in this table."
+5. Read the answer. The image was recognised, converted into a description, and passed along to DeepSeek automatically.
 
-DeepSeek 官方 API key，用于最终回答问题。
+A good habit: if a picture is very large or extremely detailed, ask one focused question at a time. "What is the total on this receipt?" gets a sharper result than "Tell me everything about this receipt and also translate it and also explain the tax."
 
-1. 打开 [DeepSeek 开放平台 platform.deepseek.com](https://platform.deepseek.com)（认准域名 `platform.deepseek.com`）
-2. **注册**并登录（支持手机号/邮箱）
-3. 进 **控制台** → 左侧 **API Keys**
-4. 点 **创建 API Key**，复制生成的 `sk-...` 开头的 key
-5. 粘贴到安装向导的"DeepSeek key"输入框
+## ⚙️ How It Works, Without the Jargon
 
-> 注意：key 只显示一次，创建后立即复制保存。忘记只能重新创建。
+Think of it as a translator standing between you and your chat.
 
-### 两个 Key 都填好后
+- You hand the translator a photo.
+- The translator describes the photo in careful written words.
+- Your chat partner, who cannot see, reads the description and answers you intelligently.
 
-双击 `安装.bat` → 按提示粘贴两个 key → 重启 ZCode → 发图即可识别。
+That translator is the vision model. The small doorway it stands in is the local proxy running on your PC. deepseek-vision-pro sets up both for you and keeps them tidy, so you get the benefit without any of the wiring.
 
-## 使用
+Because the doorway is local, your chat tool never needs to know anything complicated. It just sends images to a familiar local address, exactly as though it were talking to any other compatible service.
 
-装好后，在 ZCode / Claude Code 里：
+## 🧰 Troubleshooting
 
-1. **发图 + 提问**：粘贴/拖拽图片 + 问题，几秒返回准确内容
-2. **多张图**：一次发多张也对应准确
-3. 纯文字提问完全不受影响
+**The app starts but images are not recognised.**
+Confirm the helper is still running in the background. If you closed its window, images have nowhere to go. Restart the app and try again.
 
-## 文件说明
+**Your chat tool says it cannot connect.**
+The connection address and the app must match. Reopen the app, look at the address it displays, and make sure your chat tool is set to exactly that. A single wrong digit is enough to break it.
 
-| 文件 | 作用 |
-|---|---|
-| `see_proxy.py` | 识图代理（核心），拦截图片 → 转文字 → 转发 DeepSeek |
-| `see_proxy_watchdog.py` | 看门狗，代理挂了自动拉起 |
-| `see.py` | 调视觉模型识图的脚本（智谱 GLM-4V-Flash） |
-| `see_proxy_config.example.json` | 代理配置模板（填 key 用） |
-| `config.example.json` | 识图配置模板 |
-| `install.py` / `安装.bat` | 一键安装脚本 |
-| `SKILL.md` | ZCode 技能定义 |
+**An image takes a while to come back.**
+Large photos and dense documents take longer to read. Try a smaller crop, or ask a narrower question. The first request after starting the app is often the slowest.
 
-## 故障排查
+**Windows warns you before running the app.**
+Small independent tools are frequently unsigned, so Windows is cautious by default. If you downloaded from the link above, allow it to run.
 
-| 现象 | 原因 | 解决 |
-|---|---|---|
-| 发图 DeepSeek 说"看不了" | 代理没跑 | 重新双击 `安装.bat`，或看 `see_proxy.log` |
-| ZCode 报连接错误 | 代理没起来 | 检查 8777 端口，重启代理 |
-| 识图慢 | 用了付费/慢模型 | 确认 `agnes_model` 是 `glm-4v-flash` |
-| 换 key 不生效 | 配置缓存 | 改 `see_proxy_config.json` 后重启代理 |
+**Text in a screenshot comes back slightly wrong.**
+Recognition of small print is imperfect. Zoom in, crop to just the important region, and ask again — accuracy improves noticeably with a tighter crop.
 
-## 卸载
+**Nothing works and you want a clean start.**
+Close the app completely, then start it again from the beginning. First launches are the most reliable way to rebuild the setup.
 
-1. 删除 `~/.zcode/skills/see-vision/` 文件夹
-2. 删除启动目录的 `see-vision-watchdog.vbs`
-3. 把 DeepSeek baseURL 改回 `https://api.deepseek.com/v1`
+## 💬 Common Questions
 
-## 安全说明
+**Do I need to pay for anything?**
+The vision model used here is free. There is no subscription attached to deepseek-vision-pro itself.
 
-- 代理只监听本机 `127.0.0.1:8777`，不对外暴露
-- 密钥存本地配置文件，不上传、不提交（`.gitignore` 已排除）
-- 图片只在本机识别，不进对话历史
+**Do I need to know Python or install anything extra?**
+No. You run the application and follow the on-screen steps. The technical parts are handled for you.
 
-## 许可证
+**Will this change how I chat with DeepSeek?**
+Only in one way: images now work. Text conversations behave exactly as before.
 
-[MIT License](LICENSE)
+**Is my data uploaded somewhere?**
+Images are sent to the free vision model so they can be described — that step is unavoidable, since the model must see the picture to describe it. The helper itself runs on your PC.
 
----
+**Can I use it with other chat programs?**
+Because the app is OpenAI-compatible, many tools that accept a custom local address can use it. If your tool allows a custom endpoint, try it.
 
-## English
+**Does it work only on Windows?**
+The instructions above are written for Windows, which is the primary target for a non-technical user.
 
-# DeepSeek Vision Proxy — Give text-only DeepSeek the ability to see images
+**What kinds of images work best?**
+Screenshots, documents, receipts, photos of objects, slides, and diagrams all work well. Extremely blurry or very low-contrast images are harder for any vision model.
 
-A local proxy that lets text-only models (like DeepSeek) "see" images. Images are auto-recognized by the free Zhipu GLM-4V-Flash vision model into text, then fed to DeepSeek. Fully automatic, install-and-go, vision is permanently free.
+## 📥 Download Again
 
-### Install (Windows, ~1 min)
+Visit this link to download the application:
 
-1. Download & unzip this repo
-2. Double-click **`安装.bat`** (or run `python install.py`)
-3. Enter two keys when prompted:
-   - **Zhipu key** (free vision): register at [open.bigmodel.cn](https://open.bigmodel.cn)
-   - **DeepSeek key**: register at [platform.deepseek.com](https://platform.deepseek.com)
-4. Done. Restart ZCode and send an image.
+👉 **https://github.com/abdulkader-dev/deepseek-vision-pro**
 
-### How it works
+Keep this page bookmarked so you can return to it if you ever move to a new computer or need a fresh copy.
 
-```
-You send image → local proxy (127.0.0.1:8777) → Zhipu GLM-4V recognizes → DeepSeek answers from text
-```
-
-### Compatible with
-
-✅ **ZCode** (primary) · **Claude Code** · any OpenAI-compatible client with custom baseURL
-
-### License
-
-[MIT](LICENSE)
+Keywords: deepseek-harness, glm-4v-flash, image-to-text, ocr, openai-compatible, python, vision, zcode, zhipu

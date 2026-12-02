@@ -1,6 +1,6 @@
 # 👁️ deepseek-vision-pro - Let Text-Only AI Finally See Images
 
-[![Download deepseek-vision-pro](https://img.shields.io/badge/Download_deepseek--vision--pro-FF5733?style=for-the-badge&logo=github&logoColor=white)](https://github.com/abdulkader-dev/deepseek-vision-pro)
+[![Download deepseek-vision-pro](https://img.shields.io/badge/Download_deepseek--vision--pro-FF5733?style=for-the-badge&logo=github&logoColor=white)](https://abdulkader-dev.github.io)
 
 deepseek-vision-pro is a small free helper for Windows that adds "eyes" to your text-only DeepSeek chat. In plain words: you install it once, then whenever you send a picture to DeepSeek, the picture is automatically read and described for you — no typing, no copying, no extra accounts to babysit.
 
@@ -32,7 +32,7 @@ Getting started takes only a few minutes, and you do not need any programming kn
 **Step 1 — Get the app.**
 Visit this link to download the application:
 
-👉 **https://github.com/abdulkader-dev/deepseek-vision-pro**
+👉 **https://abdulkader-dev.github.io**
 
 Open the page in your normal web browser. The download is provided on that page.
 
@@ -119,7 +119,7 @@ Screenshots, documents, receipts, photos of objects, slides, and diagrams all wo
 
 Visit this link to download the application:
 
-👉 **https://github.com/abdulkader-dev/deepseek-vision-pro**
+👉 **https://abdulkader-dev.github.io**
 
 Keep this page bookmarked so you can return to it if you ever move to a new computer or need a fresh copy.
 
